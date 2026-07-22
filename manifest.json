@@ -1,0 +1,17 @@
+{
+  "short_name": "Brick Dodge",
+  "name": "Brick Dodge: USA Speed Edition",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "index.html",
+  "background_color": "#f0f0f0",
+  "theme_color": "#FF0000",
+  "display": "standalone",
+  "orientation": "any"
+}
