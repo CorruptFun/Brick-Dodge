@@ -1,14 +1,19 @@
-// LEGO Survival: Speed Ramp Edition! (THE REAL FIXED VERSION!) 🧱🏃‍♂️💨
+// LEGO Survival: Speed Ramp Edition! (With Touch Controls & High Scores!) 🧱🏃‍♂️💨
 
 let bricks = [];
 let hero;
 let score = 0;
+let highScore = 0;
 let gameOver = false;
 let speedMultiplier = 1.0; 
 let lastTime = 0;
 
 function setup() {
-  createCanvas(windowWidth, windowHeight); // FIXED: No more 'int' in height!
+  createCanvas(windowWidth, windowHeight);
+  
+  // Load persistent high score from browser local storage
+  highScore = int(localStorage.getItem("brickDodgeHighScore")) || 0;
+  
   hero = new Hero();
   lastTime = millis(); 
   for (let i = 0; i < 15; i++) {
@@ -25,6 +30,12 @@ function draw() {
     if (millis() - lastTime > 1000) {
       score++;
       lastTime = millis();
+      
+      // Update high score immediately in local storage if beaten
+      if (score > highScore) {
+        highScore = score;
+        localStorage.setItem("brickDodgeHighScore", highScore);
+      }
     }
 
     fill(100);
@@ -33,14 +44,21 @@ function draw() {
     hero.update();
     hero.display();
 
+    // Left display (Score & Speed)
     fill(0);
     textSize(28);
     textAlign(LEFT);
     text("Score: " + score, 20, 40);
     
-    fill(100);
+    fill(120);
     textSize(16);
-    text("Speed Multiplier: " + nf(speedMultiplier, 1, 2) + "x", 20, 70);
+    text("Speed: " + nf(speedMultiplier, 1, 2) + "x", 20, 70);
+
+    // Right display (All-time High Score)
+    fill(100);
+    textSize(18);
+    textAlign(RIGHT);
+    text("Personal Best: " + highScore, width - 20, 40);
 
     for (let b of bricks) {
       b.update(speedMultiplier);
@@ -51,16 +69,32 @@ function draw() {
       }
     }
   } else {
+    // Game Over screen
     fill(255, 0, 0);
     textAlign(CENTER);
     textSize(64);
-    text("BUMPED! 💥", width / 2, height / 2 - 50);
+    text("BUMPED! 💥", width / 2, height / 2 - 80);
     
     fill(0);
     textSize(32);
-    text("Final Score: " + score, width / 2, height / 2 + 10);
-    text("Speed Reached: " + nf(speedMultiplier, 1, 2) + "x", width / 2, height / 2 + 50);
-    text("Click to Play Again! 🖱️", width / 2, height / 2 + 100);
+    text("Final Score: " + score, width / 2, height / 2 - 20);
+    
+    // Check if player broke the high score in this run
+    if (score >= highScore && score > 0) {
+      fill(218, 165, 32); // Gold color for new high score record
+      textSize(28);
+      text("🏆 NEW HIGH SCORE RECORD! 🏆", width / 2, height / 2 + 25);
+    } else {
+      fill(100);
+      textSize(24);
+      text("High Score to Beat: " + highScore, width / 2, height / 2 + 25);
+    }
+    
+    fill(0);
+    textSize(24);
+    text("Speed Reached: " + nf(speedMultiplier, 1, 2) + "x", width / 2, height / 2 + 75);
+    textSize(20);
+    text("Touch screen or click to play again! 📱🖱️", width / 2, height / 2 + 120);
   }
 }
 
@@ -72,8 +106,18 @@ class Hero {
   }
 
   update() {
-    this.x = mouseX;
-    this.y = mouseY;
+    // Capture touch screen position if fingers are down, else fallback to mouse cursor
+    if (touches.length > 0) {
+      this.x = touches[0].x;
+      this.y = touches[0].y;
+    } else {
+      this.x = mouseX;
+      this.y = mouseY;
+    }
+    
+    // Constrain hero boundary within the active canvas viewport
+    this.x = constrain(this.x, this.size / 2, width - this.size / 2);
+    this.y = constrain(this.y, this.size / 2, height - 50 - this.size / 2);
   }
 
   display() {
@@ -133,11 +177,29 @@ class LegoBrick {
   }
 }
 
-function mousePressed() {
+// Touch event triggers - prevents default scrolling/bouncing behavior on touch kiosks
+function touchStarted() {
   if (gameOver) {
     resetGame();
   } else {
     bricks.push(new LegoBrick());
+  }
+  return false; 
+}
+
+function touchMoved() {
+  // Prevent system gestures/scrolling during gameplay
+  return false;
+}
+
+// Mouse event trigger - only fires if touch is not already actively handling interaction
+function mousePressed() {
+  if (touches.length === 0) {
+    if (gameOver) {
+      resetGame();
+    } else {
+      bricks.push(new LegoBrick());
+    }
   }
 }
 
