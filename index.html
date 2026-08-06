@@ -7,7 +7,36 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';">
     
     <title>Brick Dodge</title>
-    
+    <meta name="description" content="An avoidance survival game built with p5.js. Dodge the bouncing red, white and blue bricks, grab the golden brick for five seconds of slow-motion, and survive as long as you can.">
+
+    <!-- Share cards. Two rules here, both learned the hard way:
+         1. Absolute URLs — Slack, Discord, iMessage and X resolve og:image against
+            their own host, not the page's, so a relative path yields no preview.
+         2. The IMAGE points at the always-warm Pages origin, never at the
+            corrupt.solutions proxy: X fetches it exactly once, on a tight timeout,
+            at post time, and a serverless cold start loses that race — after which
+            X caches the imageless card per URL and it is stuck there for days.
+         NOTE the capital B and D: GitHub Pages paths are case-sensitive and
+         /brick-dodge/ 404s. The public corrupt.solutions path stays lowercase.
+         og:url stays the canonical corrupt.solutions path so the card is credited
+         to the branded domain and one URL owns the card identity. -->
+    <link rel="canonical" href="https://corrupt.solutions/games/brick-dodge/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Brick Dodge">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://corrupt.solutions/games/brick-dodge/">
+    <meta property="og:title" content="Brick Dodge — dodge the bricks, survive">
+    <meta property="og:description" content="A first game, built with p5.js. Dodge the bouncing bricks, grab the golden brick for slow-motion, survive as long as you can. Free.">
+    <meta property="og:image" content="https://corruptfun.github.io/Brick-Dodge/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Brick Dodge — red, white and blue LEGO-style bricks tumbling around a smiley-face hero">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Brick Dodge — dodge the bricks, survive">
+    <meta name="twitter:description" content="A first game, built with p5.js. Dodge the bricks, grab the golden brick for slow-mo, survive. Free.">
+    <meta name="twitter:image" content="https://corruptfun.github.io/Brick-Dodge/og-image.png">
+    <meta name="twitter:image:alt" content="Brick Dodge — red, white and blue LEGO-style bricks tumbling around a smiley-face hero">
+
     <!-- Favicon & PWA App Icons -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
